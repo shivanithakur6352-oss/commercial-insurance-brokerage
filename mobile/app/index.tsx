@@ -1,15 +1,22 @@
 import { Redirect } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
+import * as SecureStore from "expo-secure-store";
 import { readSession } from "../lib/api";
 
 export default function Index() {
-  const [destination, setDestination] = useState<"/welcome" | "/(tabs)/dashboard" | null>(null);
+  const [destination, setDestination] = useState<"/onboarding" | "/welcome" | "/(tabs)/dashboard" | null>(null);
 
   useEffect(() => {
-    readSession()
-      .then((session) => setDestination(session ? "/(tabs)/dashboard" : "/welcome"))
-      .catch(() => setDestination("/welcome"));
+    Promise.all([
+      readSession(),
+      SecureStore.getItemAsync("coverbridge_onboarding_complete"),
+    ])
+      .then(([session, onboardingComplete]) => {
+        if (session) setDestination("/(tabs)/dashboard");
+        else setDestination(onboardingComplete === "true" ? "/welcome" : "/onboarding");
+      })
+      .catch(() => setDestination("/onboarding"));
   }, []);
 
   if (!destination) {
