@@ -6,9 +6,10 @@ const siteUrl =
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      { userAgent: "*", allow: "/", disallow: ["/risk-passport"] },
-    ],
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
