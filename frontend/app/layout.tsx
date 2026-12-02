@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   description:
     "Explore business insurance information covering Directors and Officers, Cyber Liability and Key Person risks. Submit an enquiry for follow-up through CoverBridge.",
   applicationName: "CoverBridge",
+  verification: {
+    google: "iP1FnSHDVPn0bxnMdHNcQCNGpM0GjOLl24BtGaweU_0",
+  },
   alternates: {
     canonical: "/",
   },
