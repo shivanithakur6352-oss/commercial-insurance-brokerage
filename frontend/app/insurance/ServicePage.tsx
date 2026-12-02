@@ -19,8 +19,24 @@ export default function ServicePage({
   faqs,
   related,
 }: Props) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://commercial-insurance-brokerage.vercel.app";
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "CoverBridge", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: title },
+    ],
+  };
+
   return (
     <main style={{ maxWidth: 960, margin: "0 auto", padding: "48px 24px", color: "#17243a", lineHeight: 1.7 }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <nav aria-label="Breadcrumb" style={{ marginBottom: 28, fontSize: 14 }}>
         <Link href="/">CoverBridge</Link> / <span>{title}</span>
       </nav>
