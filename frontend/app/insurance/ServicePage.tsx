@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 type FAQ = { question: string; answer: string };
+type Source = { label: string; href: string; note: string };
 
 type Props = {
   eyebrow: string;
@@ -10,6 +11,7 @@ type Props = {
   sections: { heading: string; body: string; bullets?: string[] }[];
   faqs: FAQ[];
   related: { href: string; label: string }[];
+  sources?: Source[];
 };
 
 export default function ServicePage({
@@ -20,6 +22,7 @@ export default function ServicePage({
   sections,
   faqs,
   related,
+  sources = [],
 }: Props) {
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -101,6 +104,21 @@ export default function ServicePage({
         </section>
       ))}
 
+      {sources.length > 0 && (
+        <section aria-labelledby="official-sources" style={{ margin: "42px 0" }}>
+          <h2 id="official-sources" style={{ fontSize: 25 }}>Official sources and further reading</h2>
+          <p>Use these primary sources to check the relevant regulatory or policyholder context. They do not replace the wording of an individual insurance policy.</p>
+          <ul style={{ paddingLeft: 24 }}>
+            {sources.map((source) => (
+              <li key={source.href} style={{ marginBottom: 12 }}>
+                <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                <span> — {source.note}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section aria-labelledby="frequently-asked-questions" style={{ margin: "42px 0" }}>
         <h2 id="frequently-asked-questions" style={{ fontSize: 25 }}>Frequently asked questions</h2>
         {faqs.map((faq) => (
@@ -112,10 +130,10 @@ export default function ServicePage({
       </section>
 
       <section aria-labelledby="enquiry-heading" style={{ background: "#f4f7fc", padding: 24, borderRadius: 14, margin: "42px 0" }}>
-        <h2 id="enquiry-heading" style={{ fontSize: 23 }}>Explore your business insurance requirements</h2>
+        <h2 id="enquiry-heading" style={{ fontSize: 23 }}>Explore the topic further</h2>
         <p>Use these educational guides to prepare questions for an appropriately authorised insurance intermediary. CoverBridge does not arrange, recommend, sell or place insurance.</p>
-        <Link href="/" style={{ display: "inline-block", background: "#2457d6", color: "#fff", padding: "12px 18px", borderRadius: 9, textDecoration: "none", fontWeight: 700 }}>
-          Visit CoverBridge
+        <Link href="/resources" style={{ display: "inline-block", background: "#2457d6", color: "#fff", padding: "12px 18px", borderRadius: 9, textDecoration: "none", fontWeight: 700 }}>
+          Visit the resource centre
         </Link>
       </section>
 
