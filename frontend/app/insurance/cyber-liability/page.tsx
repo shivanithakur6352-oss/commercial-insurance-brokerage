@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
 import ServicePage from "../ServicePage";
 
+const description =
+  "Learn about cyber liability insurance, data breach response, ransomware exposure, business interruption and policy considerations for Indian businesses.";
+
 export const metadata: Metadata = {
   title: "Cyber Liability Insurance: Business Guide",
-  description: "Learn about cyber liability insurance, data breach response, ransomware exposure, business interruption and policy considerations for Indian businesses.",
+  description,
   alternates: { canonical: "/insurance/cyber-liability" },
+  openGraph: {
+    type: "article",
+    title: "Cyber Liability Insurance: Business Guide | CoverBridge",
+    description,
+    url: "/insurance/cyber-liability",
+  },
+  twitter: {
+    card: "summary",
+    title: "Cyber Liability Insurance: Business Guide | CoverBridge",
+    description,
+  },
 };
 
 export default function CyberLiabilityPage() {
   return <ServicePage
     eyebrow="BUSINESS INSURANCE GUIDE"
     title="Cyber Liability Insurance"
+    canonicalPath="/insurance/cyber-liability"
     intro="Cyber liability insurance is designed to address specified financial consequences of certain cyber incidents. The scope of protection varies significantly by insurer and policy wording; it does not replace cybersecurity controls or incident-response planning."
     sections={[
       { heading: "What is cyber liability insurance?", body: "Cyber insurance may respond to defined first-party costs and third-party liabilities arising from covered cyber events. Depending on the policy, this can include incident response services, forensic investigation, legal support, notification expenses, liability claims or business interruption." },
