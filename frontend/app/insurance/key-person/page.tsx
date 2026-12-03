@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
 import ServicePage from "../ServicePage";
 
+const description =
+  "Understand key person insurance, business continuity considerations, important policy questions and how businesses can assess key-person risk.";
+
 export const metadata: Metadata = {
   title: "Key Person Insurance: Business Continuity Guide",
-  description: "Understand key person insurance, business continuity considerations, important policy questions and how businesses can assess key-person risk.",
+  description,
   alternates: { canonical: "/insurance/key-person" },
+  openGraph: {
+    type: "article",
+    title: "Key Person Insurance: Business Continuity Guide | CoverBridge",
+    description,
+    url: "/insurance/key-person",
+  },
+  twitter: {
+    card: "summary",
+    title: "Key Person Insurance: Business Continuity Guide | CoverBridge",
+    description,
+  },
 };
 
 export default function KeyPersonPage() {
   return <ServicePage
     eyebrow="BUSINESS INSURANCE GUIDE"
     title="Key Person Insurance"
+    canonicalPath="/insurance/key-person"
     intro="Key person insurance is a business protection arrangement intended to help an organisation manage certain financial effects associated with the death or other insured event affecting a person whose contribution is important to the business. Product structure and benefits depend on the policy and applicable law."
     sections={[
       { heading: "What is key person insurance?", body: "A business may arrange insurance on the life of a person whose skills, leadership, relationships or specialist knowledge are important to its operations. Depending on the product and policy terms, a claim payment may help the business manage defined financial disruption." },
