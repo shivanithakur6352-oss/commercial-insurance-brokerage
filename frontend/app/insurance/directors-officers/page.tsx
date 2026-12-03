@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
 import ServicePage from "../ServicePage";
 
+const description =
+  "Understand Directors and Officers insurance, common management liability exposures, policy considerations and questions businesses should ask in India.";
+
 export const metadata: Metadata = {
   title: "Directors and Officers (D&O) Insurance: Business Guide",
-  description: "Understand Directors and Officers insurance, common management liability exposures, policy considerations and questions businesses should ask in India.",
+  description,
   alternates: { canonical: "/insurance/directors-officers" },
+  openGraph: {
+    type: "article",
+    title: "Directors and Officers (D&O) Insurance: Business Guide | CoverBridge",
+    description,
+    url: "/insurance/directors-officers",
+  },
+  twitter: {
+    card: "summary",
+    title: "Directors and Officers (D&O) Insurance: Business Guide | CoverBridge",
+    description,
+  },
 };
 
 export default function DirectorsOfficersPage() {
   return <ServicePage
     eyebrow="BUSINESS INSURANCE GUIDE"
     title="Directors and Officers (D&O) Insurance"
+    canonicalPath="/insurance/directors-officers"
     intro="Directors and Officers insurance is designed to respond to certain claims alleging wrongful acts by directors and officers in their managerial capacity. The actual protection depends on the policy wording, insured persons, limits, exclusions and applicable law."
     sections={[
       { heading: "What is D&O insurance?", body: "D&O insurance is a form of management liability insurance. Depending on the policy, it may provide cover for eligible defence costs, settlements or other covered loss arising from claims against insured directors and officers. It is not a blanket guarantee against every business or management risk." },

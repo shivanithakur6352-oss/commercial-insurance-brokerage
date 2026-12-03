@@ -6,6 +6,7 @@ type Props = {
   eyebrow: string;
   title: string;
   intro: string;
+  canonicalPath: string;
   sections: { heading: string; body: string; bullets?: string[] }[];
   faqs: FAQ[];
   related: { href: string; label: string }[];
@@ -15,17 +16,56 @@ export default function ServicePage({
   eyebrow,
   title,
   intro,
+  canonicalPath,
   sections,
   faqs,
   related,
 }: Props) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://commercial-insurance-brokerage.vercel.app";
-  const breadcrumbSchema = {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://commercial-insurance-brokerage.vercel.app";
+  const pageUrl = new URL(canonicalPath, siteUrl).toString();
+
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "CoverBridge", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: title },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "CoverBridge",
+            item: siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: title,
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description: intro,
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
     ],
   };
 
@@ -34,11 +74,11 @@ export default function ServicePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
       <nav aria-label="Breadcrumb" style={{ marginBottom: 28, fontSize: 14 }}>
-        <Link href="/">CoverBridge</Link> / <span>{title}</span>
+        <Link href="/">CoverBridge</Link> / <span aria-current="page">{title}</span>
       </nav>
       <header style={{ maxWidth: 780, marginBottom: 42 }}>
         <p style={{ color: "#2457d6", fontWeight: 700, letterSpacing: 1.5, fontSize: 12 }}>{eyebrow}</p>
@@ -49,9 +89,9 @@ export default function ServicePage({
         </p>
       </header>
 
-      {sections.map((section) => (
-        <section key={section.heading} style={{ margin: "34px 0" }}>
-          <h2 style={{ fontSize: 25, marginBottom: 10 }}>{section.heading}</h2>
+      {sections.map((section, index) => (
+        <section key={section.heading} aria-labelledby={`section-${index}`} style={{ margin: "34px 0" }}>
+          <h2 id={`section-${index}`} style={{ fontSize: 25, marginBottom: 10 }}>{section.heading}</h2>
           <p>{section.body}</p>
           {section.bullets && (
             <ul style={{ paddingLeft: 24 }}>
@@ -61,8 +101,8 @@ export default function ServicePage({
         </section>
       ))}
 
-      <section style={{ margin: "42px 0" }}>
-        <h2 style={{ fontSize: 25 }}>Frequently asked questions</h2>
+      <section aria-labelledby="frequently-asked-questions" style={{ margin: "42px 0" }}>
+        <h2 id="frequently-asked-questions" style={{ fontSize: 25 }}>Frequently asked questions</h2>
         {faqs.map((faq) => (
           <details key={faq.question} style={{ padding: "16px 0", borderBottom: "1px solid #e2e8f0" }}>
             <summary style={{ cursor: "pointer", fontWeight: 700 }}>{faq.question}</summary>
@@ -71,16 +111,16 @@ export default function ServicePage({
         ))}
       </section>
 
-      <section style={{ background: "#f4f7fc", padding: 24, borderRadius: 14, margin: "42px 0" }}>
-        <h2 style={{ fontSize: 23 }}>Explore your business insurance requirements</h2>
+      <section aria-labelledby="enquiry-heading" style={{ background: "#f4f7fc", padding: 24, borderRadius: 14, margin: "42px 0" }}>
+        <h2 id="enquiry-heading" style={{ fontSize: 23 }}>Explore your business insurance requirements</h2>
         <p>Use CoverBridge to submit your requirements for follow-up. Submission does not create insurance cover or guarantee a quotation.</p>
         <Link href="/" style={{ display: "inline-block", background: "#2457d6", color: "#fff", padding: "12px 18px", borderRadius: 9, textDecoration: "none", fontWeight: 700 }}>
           Visit CoverBridge
         </Link>
       </section>
 
-      <section>
-        <h2 style={{ fontSize: 22 }}>Related topics</h2>
+      <section aria-labelledby="related-topics">
+        <h2 id="related-topics" style={{ fontSize: 22 }}>Related topics</h2>
         <ul>{related.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
       </section>
       <footer style={{ borderTop: "1px solid #e2e8f0", marginTop: 48, paddingTop: 20, color: "#68758a", fontSize: 13 }}>
