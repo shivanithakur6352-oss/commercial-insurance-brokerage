@@ -10,5 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/insurance/directors-officers`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/insurance/cyber-liability`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/insurance/key-person`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/resources`, changeFrequency: "monthly", priority: 0.8 },
   ];
 }

@@ -376,6 +376,7 @@ const [adminTab, setAdminTab] = useState("overview");
           </div>
 
           <div className="navActions">
+            <a href="/resources" style={{ color: "#2457d6", fontWeight: 700, textDecoration: "none" }}>Resources</a>
             <button
               className="linkButton"
               onClick={() => {
@@ -508,7 +509,7 @@ const [adminTab, setAdminTab] = useState("overview");
             <article className="featureCard">
               <span className="featureIcon">🏢</span>
 
-              <h3>Directors & Officers</h3>
+              <h3><a href="/insurance/directors-officers" style={{ color: "inherit", textDecoration: "none" }}>Directors & Officers</a></h3>
 
               <p>
                 Explore protection for directors and officers
@@ -519,7 +520,7 @@ const [adminTab, setAdminTab] = useState("overview");
             <article className="featureCard">
               <span className="featureIcon">🔐</span>
 
-              <h3>Cyber Liability</h3>
+              <h3><a href="/insurance/cyber-liability" style={{ color: "inherit", textDecoration: "none" }}>Cyber Liability</a></h3>
 
               <p>
                 Explore insurance options for cyber incidents,
@@ -530,7 +531,7 @@ const [adminTab, setAdminTab] = useState("overview");
             <article className="featureCard">
               <span className="featureIcon">👤</span>
 
-              <h3>Key-Person Insurance</h3>
+              <h3><a href="/insurance/key-person" style={{ color: "inherit", textDecoration: "none" }}>Key-Person Insurance</a></h3>
 
               <p>
                 Explore ways to address financial risks associated
@@ -613,6 +614,7 @@ const [adminTab, setAdminTab] = useState("overview");
             broker-assisted enquiries only. Not an insurance
             policy or binding quote.
           </p>
+          <p><a href="/resources" style={{ color: "#2457d6", fontWeight: 700 }}>Business Insurance Guides and FAQs</a></p>
         </footer>
       </main>
     );
