@@ -113,7 +113,7 @@ export default function ServicePage({
 
       <section aria-labelledby="enquiry-heading" style={{ background: "#f4f7fc", padding: 24, borderRadius: 14, margin: "42px 0" }}>
         <h2 id="enquiry-heading" style={{ fontSize: 23 }}>Explore your business insurance requirements</h2>
-        <p>Use CoverBridge to submit your requirements for follow-up. Submission does not create insurance cover or guarantee a quotation.</p>
+        <p>Use these educational guides to prepare questions for an appropriately authorised insurance intermediary. CoverBridge does not arrange, recommend, sell or place insurance.</p>
         <Link href="/" style={{ display: "inline-block", background: "#2457d6", color: "#fff", padding: "12px 18px", borderRadius: 9, textDecoration: "none", fontWeight: 700 }}>
           Visit CoverBridge
         </Link>
@@ -124,7 +124,7 @@ export default function ServicePage({
         <ul>{related.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
       </section>
       <footer style={{ borderTop: "1px solid #e2e8f0", marginTop: 48, paddingTop: 20, color: "#68758a", fontSize: 13 }}>
-        CoverBridge provides an enquiry and information platform. It is not a policy document, insurer, or confirmation of insurance intermediary authorisation. Verify any intermediary and insurer credentials independently before purchasing insurance.
+        CoverBridge is an information and technology platform, not an insurer or licensed insurance intermediary. It does not arrange, recommend, sell or place insurance. Verify insurer and intermediary authorisation independently before proceeding.
       </footer>
     </main>
   );
