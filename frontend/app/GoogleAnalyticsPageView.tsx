@@ -5,6 +5,7 @@ import { useEffect } from "react";
 
 declare global {
   interface Window {
+    dataLayer?: IArguments[] | unknown[][];
     gtag?: (...args: unknown[]) => void;
   }
 }
@@ -13,7 +14,14 @@ export default function GoogleAnalyticsPageView() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname || typeof window.gtag !== "function") return;
+    if (!pathname) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag =
+      window.gtag ||
+      function (...args: unknown[]) {
+        window.dataLayer?.push(args);
+      };
 
     window.gtag("event", "page_view", {
       page_path: pathname,
