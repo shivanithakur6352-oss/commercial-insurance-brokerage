@@ -168,7 +168,7 @@ export default function ResourcesPage() {
       </section>
 
       <footer style={{ borderTop: "1px solid #e2e8f0", marginTop: 48, paddingTop: 20, color: "#68758a", fontSize: 13 }}>
-        CoverBridge is an information and enquiry platform. Content is general in nature; policy availability and terms depend on the insurer and the actual policy documents. An enquiry does not bind cover or guarantee a quotation.
+        CoverBridge is an educational information and technology platform, not an insurer or licensed insurance intermediary. It does not arrange, recommend, sell or place insurance. Content is general and does not confirm cover. Verify insurer and intermediary authorisation independently.
       </footer>
     </main>
   );
