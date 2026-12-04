@@ -412,9 +412,9 @@ const [adminTab, setAdminTab] = useState("overview");
             </h1>
 
             <p>
-              Discover business insurance solutions with expert
-              broker assistance. Submit your requirements, track
-              enquiries and receive quotations in one place.
+              Explore clear, educational information about business insurance
+              and common commercial risks. Use our guides to understand
+              key questions before speaking with an appropriately authorised intermediary.
             </p>
            
 <div className="portalSelection">
@@ -471,8 +471,8 @@ const [adminTab, setAdminTab] = useState("overview");
               </h3>
 
               <p>
-                Manage insurance enquiries and broker
-                communication through one simple workspace.
+                Explore business risk information and organise your
+                insurance research in one simple workspace.
               </p>
 
               <div className="visualFeature">
@@ -482,12 +482,12 @@ const [adminTab, setAdminTab] = useState("overview");
 
               <div className="visualFeature">
                 <span>✓</span>
-                Broker-assisted quotations
+                Insurance research resources
               </div>
 
               <div className="visualFeature">
                 <span>✓</span>
-                Enquiry tracking
+                Information and learning resources
               </div>
             </div>
           </div>
@@ -497,7 +497,7 @@ const [adminTab, setAdminTab] = useState("overview");
           <span className="eyebrow">OUR SOLUTIONS</span>
 
           <h2>
-            Insurance support for growing businesses
+            Business insurance information for growing businesses
           </h2>
 
           <p className="muted">
@@ -568,20 +568,20 @@ const [adminTab, setAdminTab] = useState("overview");
             <article>
               <span className="stepNumber">03</span>
 
-              <h3>Broker review</h3>
+              <h3>Independent professional review</h3>
 
               <p>
-                A broker reviews your submitted enquiry.
+                Discuss your requirements directly with an appropriately authorised insurance intermediary. CoverBridge does not provide regulated insurance intermediation.
               </p>
             </article>
 
             <article>
               <span className="stepNumber">04</span>
 
-              <h3>Track quotations</h3>
+              <h3>Review policy information</h3>
 
               <p>
-                Follow your enquiry and view available quotations.
+                Review the terms, exclusions, limits and conditions explained by the insurer or authorised intermediary.
               </p>
             </article>
           </div>
@@ -591,8 +591,7 @@ const [adminTab, setAdminTab] = useState("overview");
           <h2>Ready to take the next step?</h2>
 
           <p>
-            Create your business account and submit your
-            insurance requirements.
+            Create an account to explore the platform's educational tools. This platform does not arrange, recommend, sell or place insurance.
           </p>
 
           <button
@@ -610,9 +609,7 @@ const [adminTab, setAdminTab] = useState("overview");
           <strong>CoverBridge</strong>
 
           <p>
-            Commercial Insurance Brokerage MVP · For
-            broker-assisted enquiries only. Not an insurance
-            policy or binding quote.
+            Business insurance information and technology platform. CoverBridge is not an insurer or licensed insurance intermediary. No insurance is arranged, recommended, sold or placed through this platform. Verify intermediary authorisation independently.
           </p>
           <p><a href="/resources" style={{ color: "#2457d6", fontWeight: 700 }}>Business Insurance Guides and FAQs</a></p>
         </footer>
