@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import GoogleAnalyticsPageView from "./GoogleAnalyticsPageView";
 import "./globals.css";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://commercial-insurance-brokerage.vercel.app";
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
+const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-E2L8LZVD9N";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -75,11 +76,12 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){window.dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${gaId}');
+                gtag('config', '${gaId}', { send_page_view: false });
               `}
             </Script>
           </>
         ) : null}
+        {gaId ? <GoogleAnalyticsPageView /> : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
