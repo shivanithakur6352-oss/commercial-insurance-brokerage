@@ -7,15 +7,20 @@ const siteUrl =
   "https://commercial-insurance-brokerage.vercel.app";
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
+const siteDescription =
+  "Independent educational guides to business insurance in India, including Directors and Officers (D&O), cyber liability and key person risk. Learn key policy terms, exclusions and questions to ask.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "CoverBridge | Commercial Insurance Information for Businesses",
+    default: "Business Insurance Guides in India | CoverBridge",
     template: "%s | CoverBridge",
   },
-  description:
-    "Explore business insurance information covering Directors and Officers, Cyber Liability and Key Person risks. Submit an enquiry for follow-up through CoverBridge.",
+  description: siteDescription,
   applicationName: "CoverBridge",
+  alternates: {
+    canonical: "/",
+  },
   verification: {
     google: "iP1FnSHDVPn0bxnMdHNcQCNGpM0GjOLl24BtGaweU_0",
   },
@@ -23,16 +28,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "CoverBridge",
-    title: "CoverBridge | Commercial Insurance Information for Businesses",
-    description:
-      "Explore D&O, Cyber Liability and Key Person insurance information for businesses.",
+    title: "Business Insurance Guides in India | CoverBridge",
+    description: siteDescription,
     url: siteUrl,
   },
   twitter: {
     card: "summary",
-    title: "CoverBridge | Commercial Insurance Information for Businesses",
-    description:
-      "Explore D&O, Cyber Liability and Key Person insurance information for businesses.",
+    title: "Business Insurance Guides in India | CoverBridge",
+    description: siteDescription,
   },
 };
 
@@ -45,7 +48,7 @@ const structuredData = {
       name: "CoverBridge",
       url: siteUrl,
       description:
-        "A business insurance information and enquiry platform covering Directors and Officers, Cyber Liability and Key Person risks.",
+        "An independent educational information and technology platform covering business insurance topics. CoverBridge is not an insurer or licensed insurance intermediary and does not arrange, recommend, sell or place insurance.",
     },
     {
       "@type": "WebSite",
@@ -53,6 +56,20 @@ const structuredData = {
       name: "CoverBridge",
       url: siteUrl,
       publisher: { "@id": `${siteUrl}/#organization` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: siteUrl,
+      name: "Business Insurance Guides in India | CoverBridge",
+      description: siteDescription,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: [
+        { "@type": "Thing", name: "Directors and Officers insurance" },
+        { "@type": "Thing", name: "Cyber liability insurance" },
+        { "@type": "Thing", name: "Key person insurance" },
+      ],
       inLanguage: "en-IN",
     },
   ],
