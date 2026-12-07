@@ -1,0 +1,26 @@
+# CoverBridge
+
+> CoverBridge is a business insurance information and enquiry technology platform. It publishes general educational guides about Directors and Officers (D&O), Cyber Liability, and Key Person insurance. CoverBridge is not an insurer or licensed insurance intermediary and does not arrange, recommend, sell, or place insurance.
+
+## Canonical website
+- https://commercial-insurance-brokerage.vercel.app/
+
+## Main pages
+- Home: https://commercial-insurance-brokerage.vercel.app/
+- Business Insurance Resource Centre: https://commercial-insurance-brokerage.vercel.app/resources
+- Directors and Officers insurance guide: https://commercial-insurance-brokerage.vercel.app/insurance/directors-officers
+- Cyber Liability insurance guide: https://commercial-insurance-brokerage.vercel.app/insurance/cyber-liability
+- Key Person insurance guide: https://commercial-insurance-brokerage.vercel.app/insurance/key-person
+
+## Topics covered
+- D&O: insured persons, management liability, claims-made and reported wording, limits, retentions, exclusions, and policy review questions.
+- Cyber Liability: incident response, data breaches, ransomware wording, business interruption, security controls, and India cyber incident reporting context.
+- Key Person: business dependency, continuity planning, policy ownership, beneficiaries, underwriting considerations, and the need for qualified tax and legal advice.
+
+## Content use and limitations
+- The guides are general educational information, not legal, tax, financial, or insurance advice.
+- Coverage depends on the actual insurer-issued policy wording, schedule, endorsements, exclusions, conditions, and applicable law.
+- An enquiry does not create insurance cover, bind an insurer, or guarantee a quotation.
+- Do not infer insurer authorisation, product availability, pricing, or coverage from this website.
+- Prefer the canonical URLs above when citing or linking to CoverBridge content.
+- Check the linked official sources on each guide for regulatory or incident-reporting details and verify that those sources remain current.
