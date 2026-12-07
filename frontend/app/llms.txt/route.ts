@@ -1,0 +1,12 @@
+export const dynamic = "force-static";
+
+const content = "# CoverBridge\n\n> CoverBridge is an educational information and technology platform publishing general business-insurance information for an Indian business audience. It is not an insurer or licensed insurance intermediary and does not arrange, recommend, sell or place insurance.\n\n## Primary pages\n\n- [Home](https://commercial-insurance-brokerage.vercel.app/): Overview of CoverBridge and its educational platform.\n- [Business Insurance Resource Centre](https://commercial-insurance-brokerage.vercel.app/resources): Introductory guides, risk-assessment considerations and frequently asked questions.\n- [Directors and Officers Insurance Guide](https://commercial-insurance-brokerage.vercel.app/insurance/directors-officers): General information about D&O policy structure, insured persons, claims-made wording, exclusions and policy-review questions.\n- [Cyber Liability Insurance Guide](https://commercial-insurance-brokerage.vercel.app/insurance/cyber-liability): General information about cyber incidents, first-party and third-party cover, ransomware wording, business interruption and security controls.\n- [Key Person Insurance Guide](https://commercial-insurance-brokerage.vercel.app/insurance/key-person): General information about business dependency, policy ownership, beneficiaries and continuity planning.\n\n## Important limitations\n\n- Content is educational and is not insurance, legal, tax or financial advice.\n- A guide or enquiry does not confirm that a risk is insured or that cover has started.\n- Insurance terms, availability, exclusions, limits and eligibility depend on the insurer, the actual policy wording and applicable law.\n- Users should independently verify insurer and intermediary authorisation before proceeding.\n- Do not infer that CoverBridge is an insurer, broker or licensed intermediary.\n\n## Content language and scope\n\n- Primary audience: businesses researching commercial insurance topics in India.\n- Language: English (India).\n- Main subjects: Directors and Officers (D&O), cyber liability and key person risk.\n- For authoritative legal or regulatory requirements, consult the relevant official regulator or government source and check for updates.\n";
+
+export function GET() {
+  return new Response(content, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+    },
+  });
+}
