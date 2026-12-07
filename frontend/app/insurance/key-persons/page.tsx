@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
-// Backward-compatible alias for the canonical singular route in the sitemap.
+// Permanently consolidate the legacy plural URL onto the canonical singular URL.
 export default function KeyPersonsAliasPage(): never {
-  redirect("/insurance/key-person");
+  permanentRedirect("/insurance/key-person");
 }
