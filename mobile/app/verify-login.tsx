@@ -5,8 +5,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { api, saveSession, User } from "../lib/api";
 import { Button, ErrorText, Field, Page, S, C } from "../components/ui";
 
+type Role = "customer" | "broker" | "admin";
 export default function VerifyLogin() {
-  const { email } = useLocalSearchParams<{ email: string }>();
+  const { email, role } = useLocalSearchParams<{ email: string; role: Role }>();
   const [otp, setOtp] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -18,6 +19,7 @@ export default function VerifyLogin() {
       const r = await api<{ token: string; user: User }>("/auth/verify-login-otp", undefined, {
         method: "POST", body: JSON.stringify({ email, otp }),
       });
+      if (r.user.role !== role) throw new Error(`This account is not registered as ${role}. Please choose the correct portal.`);
       await saveSession(r.token, r.user);
       router.replace("/(tabs)/dashboard");
     } catch (e) {
@@ -27,7 +29,7 @@ export default function VerifyLogin() {
 
   return (
     <Page contentContainerStyle={{ paddingTop: 35 }}>
-      <Pressable onPress={() => router.replace("/login")} style={{ flexDirection: "row", alignItems: "center", marginBottom: 35 }}>
+      <Pressable onPress={() => router.replace({ pathname: "/login", params: { role: role || "customer" } })} style={{ flexDirection: "row", alignItems: "center", marginBottom: 35 }}>
         <Ionicons name="arrow-back" size={20} color={C.navy} />
         <Text style={{ color: C.navy, fontWeight: "700", marginLeft: 8 }}>Back to sign in</Text>
       </Pressable>
@@ -41,13 +43,8 @@ export default function VerifyLogin() {
       </View>
       <View style={{ backgroundColor: C.white, borderWidth: 1, borderColor: C.border, borderRadius: 20, padding: 18 }}>
         <Field label="6-digit verification code" value={otp} onChangeText={v => setOtp(v.replace(/\D/g, "").slice(0, 6))} keyboardType="number-pad" maxLength={6} placeholder="• • • • • •" />
-        <Text style={[S.muted, { fontSize: 11, marginTop: 3 }]}>For your security, the code expires after 10 minutes.</Text>
         <ErrorText>{error}</ErrorText>
         <Button title="VERIFY & SIGN IN" onPress={verify} busy={busy} />
-      </View>
-      <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 6, marginTop: 22 }}>
-        <Ionicons name="shield-checkmark" size={14} color={C.green} />
-        <Text style={[S.muted, { fontSize: 11 }]}>Secure email verification by CoverBridge</Text>
       </View>
     </Page>
   );
