@@ -2,7 +2,7 @@ import { useState } from "react";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
-import * as SecureStore from "expo-secure-store";
+import { readSession } from "../lib/api";
 import { Button, Page, S, C } from "../components/ui";
 
 const slides = [
@@ -29,15 +29,14 @@ const slides = [
   },
 ];
 
-const ONBOARDING_KEY = "coverbridge_onboarding_complete";
 
 export default function Onboarding() {
   const [active, setActive] = useState(0);
   const current = slides[active];
 
   async function finish() {
-    await SecureStore.setItemAsync(ONBOARDING_KEY, "true");
-    router.replace("/welcome");
+    const session = await readSession();
+    router.replace(session ? "/(tabs)/dashboard" : "/welcome");
   }
 
   function next() {
